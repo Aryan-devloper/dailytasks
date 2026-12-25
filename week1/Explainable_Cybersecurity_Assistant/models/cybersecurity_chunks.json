@@ -1,0 +1,50 @@
+[
+  {
+    "source": "network_threat_detection.txt",
+    "text": "NETWORK THREAT DETECTION NOTES\n\nMachine-learning predictions are clues for investigation, not proof of an attack. Check alerts against network logs, host records, asset context, and known maintenance activity before taking action.\n\nAn unusual increase in traffic or failed connections may be worth investigating. Compare it with the normal traffic pattern for the service and time of day. A scan can be authorized testing, so confirm who initiated it before treating it as hostile.\n\nUse the smallest"
+  },
+  {
+    "source": "network_threat_detection.txt",
+    "text": "be authorized testing, so confirm who initiated it before treating it as hostile.\n\nUse the smallest necessary access for accounts and services. Keep network-facing software updated. Disable services that are not needed. Protect administrative access with strong authentication. Monitor important systems and keep incident records.\n\nThe NSL-KDD dataset is a research benchmark. Its attack names and network features come from an older dataset. A model trained on it may not recognize new attacks or ma"
+  },
+  {
+    "source": "network_threat_detection.txt",
+    "text": "twork features come from an older dataset. A model trained on it may not recognize new attacks or match the traffic seen in a modern network. Test any model on data relevant to the network where it will be used.\n\nThe NSL-KDD rows contain 41 traffic features, a label, and a difficulty value. The difficulty value is dataset metadata and should not be used as a model input. The project's model predicts the broad categories Normal, DoS, Probe, R2L, and U2R. It does not identify a confirmed real-worl"
+  },
+  {
+    "source": "network_threat_detection.txt",
+    "text": "ts the broad categories Normal, DoS, Probe, R2L, and U2R. It does not identify a confirmed real-world incident by itself.\n\nREFERENCES\nNSL-KDD dataset information: https://www.unb.ca/cic/datasets/nsl.html\nNIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS): https://csrc.nist.gov/pubs/sp/800/94/final"
+  },
+  {
+    "source": "nsl_kdd_attack_families.txt",
+    "text": "NSL-KDD ATTACK FAMILIES\n\nThis note explains the attack categories used in the NSL-KDD dataset. These are dataset categories, not a complete list of modern cyber threats.\n\nNORMAL\nNormal records are labeled as ordinary traffic in the dataset. A model prediction of Normal is not proof that traffic is safe. It only means the record resembles examples the model learned as Normal.\n\nDENIAL OF SERVICE (DoS)\nDoS attacks try to make a computer, service, or network resource unavailable. In NSL-KDD, example"
+  },
+  {
+    "source": "nsl_kdd_attack_families.txt",
+    "text": "S)\nDoS attacks try to make a computer, service, or network resource unavailable. In NSL-KDD, examples include back, land, neptune, pod, smurf, teardrop, mailbomb, apache2, processtable, and udpstorm.\nDefenders can monitor unusual traffic volume, repeated connection attempts, service availability, and network resource use. Filtering unwanted traffic, rate limiting, and working with an internet provider or mitigation service can help reduce impact.\nMITRE ATT&CK describes Network Denial of Service"
+  },
+  {
+    "source": "nsl_kdd_attack_families.txt",
+    "text": "ider or mitigation service can help reduce impact.\nMITRE ATT&CK describes Network Denial of Service as technique T1498.\n\nPROBE\nProbe records represent attempts to discover hosts, ports, services, or network layout. Examples in NSL-KDD include satan, ipsweep, nmap, portsweep, mscan, and saint.\nDefenders can look for repeated connections to many ports or hosts, inventory exposed services, and close services that are not needed. A scan by itself does not prove that a system was compromised.\nMITRE A"
+  },
+  {
+    "source": "nsl_kdd_attack_families.txt",
+    "text": "services that are not needed. A scan by itself does not prove that a system was compromised.\nMITRE ATT&CK describes Network Service Discovery as technique T1046.\n\nREMOTE TO LOCAL (R2L)\nR2L is a legacy NSL-KDD category for an attacker attempting to gain local access to a computer from a remote connection. Examples include guess_passwd, ftp_write, imap, phf, multihop, warezmaster, warezclient, spy, xlock, xsnoop, snmpguess, snmpgetattack, httptunnel, sendmail, named, and worm.\nDefenders can use st"
+  },
+  {
+    "source": "nsl_kdd_attack_families.txt",
+    "text": "xlock, xsnoop, snmpguess, snmpgetattack, httptunnel, sendmail, named, and worm.\nDefenders can use strong unique passwords, multi-factor authentication, secure remote services, timely updates, and monitoring of unusual logins. Repeated failed sign-ins can be a warning sign, but should be investigated with other evidence.\nMITRE ATT&CK describes Brute Force as technique T1110.\n\nUSER TO ROOT (U2R)\nU2R is a legacy NSL-KDD category for a user who already has limited access attempting to gain administr"
+  },
+  {
+    "source": "nsl_kdd_attack_families.txt",
+    "text": "is a legacy NSL-KDD category for a user who already has limited access attempting to gain administrator or root privileges. Examples include buffer_overflow, loadmodule, rootkit, perl, sqlattack, xterm, and ps.\nDefenders can apply security updates, restrict administrator privileges, and monitor unexpected changes to accounts, processes, and system files.\nMITRE ATT&CK describes Exploitation for Privilege Escalation as technique T1068.\n\nUNKNOWN\nUnknown means a raw label was not included in the ca"
+  },
+  {
+    "source": "nsl_kdd_attack_families.txt",
+    "text": "ivilege Escalation as technique T1068.\n\nUNKNOWN\nUnknown means a raw label was not included in the category mapping. Do not silently treat an unknown label as Normal. Check the original label and update the mapping only after confirming its meaning.\n\nREFERENCES\nNSL-KDD dataset information: https://www.unb.ca/cic/datasets/nsl.html\nMITRE ATT&CK T1498, Network Denial of Service: https://attack.mitre.org/techniques/T1498/\nMITRE ATT&CK T1046, Network Service Discovery: https://attack.mitre.org/techniq"
+  },
+  {
+    "source": "nsl_kdd_attack_families.txt",
+    "text": "rg/techniques/T1498/\nMITRE ATT&CK T1046, Network Service Discovery: https://attack.mitre.org/techniques/T1046/\nMITRE ATT&CK T1110, Brute Force: https://attack.mitre.org/techniques/T1110/\nMITRE ATT&CK T1068, Exploitation for Privilege Escalation: https://attack.mitre.org/techniques/T1068/"
+  }
+]

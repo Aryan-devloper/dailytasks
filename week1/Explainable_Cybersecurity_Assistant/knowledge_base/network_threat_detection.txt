@@ -1,0 +1,15 @@
+NETWORK THREAT DETECTION NOTES
+
+Machine-learning predictions are clues for investigation, not proof of an attack. Check alerts against network logs, host records, asset context, and known maintenance activity before taking action.
+
+An unusual increase in traffic or failed connections may be worth investigating. Compare it with the normal traffic pattern for the service and time of day. A scan can be authorized testing, so confirm who initiated it before treating it as hostile.
+
+Use the smallest necessary access for accounts and services. Keep network-facing software updated. Disable services that are not needed. Protect administrative access with strong authentication. Monitor important systems and keep incident records.
+
+The NSL-KDD dataset is a research benchmark. Its attack names and network features come from an older dataset. A model trained on it may not recognize new attacks or match the traffic seen in a modern network. Test any model on data relevant to the network where it will be used.
+
+The NSL-KDD rows contain 41 traffic features, a label, and a difficulty value. The difficulty value is dataset metadata and should not be used as a model input. The project's model predicts the broad categories Normal, DoS, Probe, R2L, and U2R. It does not identify a confirmed real-world incident by itself.
+
+REFERENCES
+NSL-KDD dataset information: https://www.unb.ca/cic/datasets/nsl.html
+NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS): https://csrc.nist.gov/pubs/sp/800/94/final

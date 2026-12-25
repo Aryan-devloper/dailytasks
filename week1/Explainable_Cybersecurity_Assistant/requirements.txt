@@ -1,0 +1,17 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn==1.8.0
+joblib
+shap
+lime
+sentence-transformers
+faiss-cpu
+pypdf
+transformers
+sentencepiece
+torch
+streamlit
+jupyter
+ipykernel

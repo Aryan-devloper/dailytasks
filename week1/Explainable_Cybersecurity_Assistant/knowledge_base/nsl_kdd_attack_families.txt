@@ -1,0 +1,36 @@
+NSL-KDD ATTACK FAMILIES
+
+This note explains the attack categories used in the NSL-KDD dataset. These are dataset categories, not a complete list of modern cyber threats.
+
+NORMAL
+Normal records are labeled as ordinary traffic in the dataset. A model prediction of Normal is not proof that traffic is safe. It only means the record resembles examples the model learned as Normal.
+
+DENIAL OF SERVICE (DoS)
+DoS attacks try to make a computer, service, or network resource unavailable. In NSL-KDD, examples include back, land, neptune, pod, smurf, teardrop, mailbomb, apache2, processtable, and udpstorm.
+Defenders can monitor unusual traffic volume, repeated connection attempts, service availability, and network resource use. Filtering unwanted traffic, rate limiting, and working with an internet provider or mitigation service can help reduce impact.
+MITRE ATT&CK describes Network Denial of Service as technique T1498.
+
+PROBE
+Probe records represent attempts to discover hosts, ports, services, or network layout. Examples in NSL-KDD include satan, ipsweep, nmap, portsweep, mscan, and saint.
+Defenders can look for repeated connections to many ports or hosts, inventory exposed services, and close services that are not needed. A scan by itself does not prove that a system was compromised.
+MITRE ATT&CK describes Network Service Discovery as technique T1046.
+
+REMOTE TO LOCAL (R2L)
+R2L is a legacy NSL-KDD category for an attacker attempting to gain local access to a computer from a remote connection. Examples include guess_passwd, ftp_write, imap, phf, multihop, warezmaster, warezclient, spy, xlock, xsnoop, snmpguess, snmpgetattack, httptunnel, sendmail, named, and worm.
+Defenders can use strong unique passwords, multi-factor authentication, secure remote services, timely updates, and monitoring of unusual logins. Repeated failed sign-ins can be a warning sign, but should be investigated with other evidence.
+MITRE ATT&CK describes Brute Force as technique T1110.
+
+USER TO ROOT (U2R)
+U2R is a legacy NSL-KDD category for a user who already has limited access attempting to gain administrator or root privileges. Examples include buffer_overflow, loadmodule, rootkit, perl, sqlattack, xterm, and ps.
+Defenders can apply security updates, restrict administrator privileges, and monitor unexpected changes to accounts, processes, and system files.
+MITRE ATT&CK describes Exploitation for Privilege Escalation as technique T1068.
+
+UNKNOWN
+Unknown means a raw label was not included in the category mapping. Do not silently treat an unknown label as Normal. Check the original label and update the mapping only after confirming its meaning.
+
+REFERENCES
+NSL-KDD dataset information: https://www.unb.ca/cic/datasets/nsl.html
+MITRE ATT&CK T1498, Network Denial of Service: https://attack.mitre.org/techniques/T1498/
+MITRE ATT&CK T1046, Network Service Discovery: https://attack.mitre.org/techniques/T1046/
+MITRE ATT&CK T1110, Brute Force: https://attack.mitre.org/techniques/T1110/
+MITRE ATT&CK T1068, Exploitation for Privilege Escalation: https://attack.mitre.org/techniques/T1068/
